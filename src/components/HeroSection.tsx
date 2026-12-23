@@ -1,7 +1,7 @@
 import { ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/madhupic.jpg";
-import resume from "@/assets/resume.pdf"; // ✅ IMPORT PDF
+import resume from "@/assets/RESUME Madhumitha S.pdf"; // ✅ IMPORT PDF
 
 const HeroSection = () => {
   return (
