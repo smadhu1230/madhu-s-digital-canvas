@@ -42,7 +42,7 @@ const AboutSection = () => {
 
             <p className="text-foreground/75 leading-relaxed">
               With hands-on experience in software development,
-              frontend technologies, UI/UX design, and IoT, I am
+              frontend technologies, Graphic designing. I am
               passionate about building innovative and user-centric
               digital solutions. I am particularly interested in
               exploring artificial intelligence and emerging
@@ -81,7 +81,7 @@ const AboutSection = () => {
               <QuickFact
                 icon={<Palette size={22} />}
                 label="Creative Interest"
-                value="Graphic & UI/UX Design"
+                value="Graphic Design"
               />
 
             </div>
@@ -112,7 +112,7 @@ const AboutSection = () => {
                 year="2021 – 2023"
                 title="Higher Secondary Education"
                 institution="Maharishi Vidya Mandir, Hosur, Tamil Nadu"
-                description="Completed higher secondary education with a strong foundation in Mathematics, Science, and analytical problem-solving."
+                description="Completed higher secondary education with a strong foundation in Mathematics, Biology, and analytical problem-solving."
                 status="Completed"
               />
 
