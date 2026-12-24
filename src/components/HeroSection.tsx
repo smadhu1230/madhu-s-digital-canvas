@@ -1,58 +1,100 @@
-import { ArrowRight, Download } from "lucide-react";
+
+import {
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+  Code2,
+  Terminal,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profilePhoto from "@/assets/madhupic.jpeg";
-import resume from "@/assets/RESUME Madhumitha S.pdf"; // ✅ IMPORT PDF
+import resume from "@/assets/RESUME Madhumitha S.pdf";
+
+const socialLinks = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/madhumitha-s-18f/",
+    icon: Linkedin,
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/smadhu1230",
+    icon: Github,
+  },
+  {
+    name: "HackerRank",
+    href: "https://www.hackerrank.com/profile/12282madhu",
+    icon: Terminal,
+  },
+  {
+    name: "LeetCode",
+    href: "https://leetcode.com/u/o9F2OPfHYH/",
+    icon: Code2,
+  },
+];
 
 const HeroSection = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center relative overflow-hidden pt-20">
-      
+    <section
+      id="home"
+      className="min-h-screen flex items-center relative overflow-hidden pt-28 pb-16"
+    >
       {/* Background decorative elements */}
-      <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border-2 border-secondary/30 animate-spin-slow" />
-      <div className="absolute top-1/3 right-1/3 w-6 h-6 rounded-full bg-secondary animate-pulse-glow" />
-      <div className="absolute bottom-1/4 left-1/4 w-32 h-32 rounded-full border border-primary/20 animate-float" />
-      <div className="absolute top-1/2 left-1/6 w-4 h-4 rounded-full bg-primary/60 animate-pulse-glow animation-delay-400" />
+      <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border border-secondary/20 pointer-events-none" />
 
-      <div className="container mx-auto px-6">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="absolute bottom-1/4 left-1/4 w-32 h-32 rounded-full border border-primary/10 pointer-events-none" />
+
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
           {/* Left Content */}
           <div className="order-2 lg:order-1 text-center lg:text-left">
 
-            <div className="animate-fade-up">
-              <p className="text-secondary font-medium mb-4 tracking-wider uppercase text-sm">
+            <div className="motion-safe:animate-fade-up">
+
+              <p className="text-secondary font-medium mb-4 tracking-widest uppercase text-sm">
                 Welcome to my portfolio
               </p>
 
-              <h1 className="text-5xl md:text-7xl font-display font-bold mb-4 leading-tight">
-                Hello I'm
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold mb-5 leading-tight">
+                Hello, I'm
                 <br />
-                <span className="text-primary">MADHUMITHA S</span>
+                <span className="text-primary">
+                  MADHUMITHA S
+                </span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-muted-foreground mb-6">
+              <p className="text-xl md:text-2xl font-medium text-foreground/90 mb-3">
                 Software Developer
               </p>
-            </div>
 
-            <div className="animate-fade-up animation-delay-200">
-
-              <p className="text-muted-foreground max-w-lg mb-8 leading-relaxed">
-                Passionate about building scalable software and exploring AI-driven solutions that create smarter, more meaningful user experiences.
+              <p className="text-secondary text-sm md:text-base font-medium mb-6">
+                AI Enthusiast · IEEE Student Leader
               </p>
+
+              <p className="text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed text-base md:text-lg">
+                ECE undergraduate passionate about software engineering,
+                AI-driven applications, and building impactful digital
+                solutions. Experienced in web development, Graphic designing,
+                and technical leadership.
+              </p>
+
             </div>
 
-            {/* Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start animate-fade-up animation-delay-400">
-              
+            {/* Action Buttons */}
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start motion-safe:animate-fade-up">
+
               <Button size="lg" className="group glow-primary" asChild>
                 <a href="#projects">
                   View Projects
-                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={18} />
+                  <ArrowRight
+                    className="ml-2 group-hover:translate-x-1 transition-transform"
+                    size={18}
+                  />
                 </a>
               </Button>
 
-              {/* ✅ DOWNLOAD CV BUTTON */}
               <Button
                 size="lg"
                 variant="outline"
@@ -71,66 +113,65 @@ const HeroSection = () => {
                 className="border-muted-foreground/30 hover:border-secondary"
                 asChild
               >
-                <a href="#contact">Contact Me</a>
+                <a href="#contact">
+                  Contact Me
+                </a>
               </Button>
+
             </div>
 
-            {/* Mobile Social Links */}
-            <div className="flex justify-center lg:hidden gap-6 mt-8 animate-fade-up animation-delay-600">
-              <SocialLink href="https://linkedin.com" label="LinkedIn" />
-              <SocialLink href="https://github.com" label="GitHub" />
-              <SocialLink href="https://leetcode.com" label="LeetCode" />
+            {/* Social Media Links */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-8">
+
+              {socialLinks.map(({ name, href, icon: Icon }) => (
+                <a
+                  key={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={name}
+                  title={name}
+                  className="w-11 h-11 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:-translate-y-1 transition-all duration-300"
+                >
+                  <Icon size={20} />
+                </a>
+              ))}
+
             </div>
+
           </div>
 
           {/* Right - Profile Image */}
-          <div className="order-1 lg:order-2 flex justify-center animate-fade-in">
+          <div className="order-1 lg:order-2 flex justify-center motion-safe:animate-fade-in">
+
             <div className="relative">
 
-              {/* Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-secondary/30 rounded-full blur-3xl scale-90" />
-              
-              {/* Image */}
-              <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-muted">
+              {/* Background Glow */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl scale-95" />
+
+              {/* Profile Photo */}
+              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-muted shadow-2xl">
                 <img
                   src={profilePhoto}
                   alt="Madhumitha Saravanan"
                   className="w-full h-full object-cover object-top"
+                  fetchPriority="high"
                 />
               </div>
 
-              {/* Decorative rings */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 rounded-full border-2 border-secondary/50 animate-float" />
-              <div className="absolute -bottom-2 -left-2 w-16 h-16 rounded-full border border-primary/50 animate-float animation-delay-200" />
+              {/* Decorative Rings */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full border border-secondary/40 motion-safe:animate-float pointer-events-none" />
+
+              <div className="absolute -bottom-3 -left-3 w-14 h-14 rounded-full border border-primary/40 pointer-events-none" />
+
             </div>
+
           </div>
 
         </div>
-
-        {/* Desktop Social Sidebar */}
-        <div className="hidden lg:flex flex-col gap-4 fixed left-8 bottom-1/4 animate-fade-in animation-delay-600">
-          <div className="w-px h-24 bg-border mx-auto" />
-          <SocialLink href="https://linkedin.com" label="Li" />
-          <SocialLink href="https://github.com" label="Gh" />
-          <SocialLink href="https://hackerrank.com" label="Hr" />
-          <SocialLink href="https://leetcode.com" label="Lc" />
-          <div className="w-px h-24 bg-border mx-auto" />
-        </div>
-
       </div>
     </section>
   );
 };
-
-const SocialLink = ({ href, label }: { href: string; label: string }) => (
-  <a
-    href={href}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-xs text-muted-foreground hover:text-primary hover:border-primary transition-colors"
-  >
-    {label}
-  </a>
-);
 
 export default HeroSection;
