@@ -121,19 +121,15 @@ const AchievementsSection = () => {
             >
 
               {/* Award Image */}
-              <div className="relative h-56 overflow-hidden bg-background">
-
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-300 pointer-events-none" />
-
-              </div>
+<div className="relative h-64 overflow-hidden bg-background">
+  <img
+    src={item.image}
+    alt={item.title}
+    loading="lazy"
+    decoding="async"
+    className="w-full h-full object-contain"
+  />
+</div>
 
               {/* Award Content */}
               <div className="p-6 flex-1">
