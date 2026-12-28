@@ -1,3 +1,4 @@
+import ImagePreview from "@/components/ImagePreview";
 import { Award, Crown, Users, Calendar, Star, Heart, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 
@@ -137,14 +138,7 @@ const VolunteeringSection = () => {
               >
                 
                 {/* ✅ Image */}
-                <div className="relative h-44 overflow-hidden">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300" />
-                </div>
+                <ImagePreview src={item.image} alt={item.title} className="h-48" imageClassName="w-full h-full object-cover" />
 
                 <div className="p-5">
                   <div className="flex items-start gap-2">

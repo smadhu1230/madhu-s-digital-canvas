@@ -42,39 +42,31 @@ const SkillsSection = () => {
           </h2>
         </div>
 
-        {/* Technical Skills */}
-        <div className="mb-16">
-          <h3 className="text-xl font-display font-semibold mb-8 text-center">Technical Skills</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {skills.technical.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} showLevel />
-            ))}
+        <div className="skills-bento">
+          <div className="skills-panel skills-technical">
+            <h3>Technical skills</h3>
+            <p>Languages &amp; frontend development</p>
+            <div className="skills-cards">
+              {skills.technical.map(skill => <SkillCard key={skill.name} skill={skill} showLevel/>)}
+            </div>
           </div>
-        </div>
-
-        {/* Tools & Platforms */}
-        <div className="mb-16">
-          <h3 className="text-xl font-display font-semibold mb-8 text-center">Tools & Platforms</h3>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-            {skills.tools.map((skill) => (
-              <SkillCard key={skill.name} skill={skill} />
-            ))}
+          <div className="skills-panel skills-tools">
+            <h3>Tools &amp; platforms</h3>
+            <p>Design, development &amp; collaboration</p>
+            <div className="skills-cards">
+              {skills.tools.map(skill => <SkillCard key={skill.name} skill={skill}/>)}
+            </div>
           </div>
-        </div>
-
-        {/* Soft Skills */}
-        <div>
-          <h3 className="text-xl font-display font-semibold mb-8 text-center">Soft Skills</h3>
-          <div className="flex flex-wrap justify-center gap-4">
-            {skills.soft.map((skill) => (
-              <div
-                key={skill.name}
-                className="flex items-center gap-2 bg-card border border-border rounded-full px-6 py-3 hover:border-primary transition-colors"
-              >
-                <span className="text-secondary">{skill.icon}</span>
-                <span className="text-sm font-medium">{skill.name}</span>
-              </div>
-            ))}
+          <div className="skills-panel skills-soft">
+            <h3>How I work</h3>
+            <div className="flex flex-wrap gap-3">
+              {skills.soft.map(skill => (
+                <div key={skill.name} className="flex items-center gap-2 bg-background border border-border rounded-full px-4 py-3 hover:border-primary transition-colors">
+                  <span className="text-secondary">{skill.icon}</span>
+                  <span className="text-sm font-medium">{skill.name}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -95,9 +87,9 @@ const SkillCard = ({
     </div>
     <p className="text-sm font-medium">{skill.name}</p>
     {showLevel && skill.level && (
-      <div className="mt-3 h-1 bg-muted rounded-full overflow-hidden">
+      <div className="mt-3 h-1 bg-muted rounded-full overflow-hidden" role="progressbar" aria-label={skill.name + " proficiency (self-assessed)"} aria-valuenow={skill.level} aria-valuemin={0} aria-valuemax={100}>
         <div 
-          className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-500"
+          className="skill-meter h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-500"
           style={{ width: `${skill.level}%` }}
         />
       </div>

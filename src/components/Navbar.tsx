@@ -1,107 +1,102 @@
-import { Github, Linkedin, Mail, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight, Menu, X, ChevronDown, Github, Linkedin } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Experience", href: "#experience" },
   { name: "Projects", href: "#projects" },
+  { name: "Experience", href: "#experience" },
+  { name: "Skills", href: "#skills" },
   { name: "Certifications", href: "#certifications" },
   { name: "Hackathons", href: "#hackathons" },
   { name: "Achievements", href: "#achievements" },
   { name: "Leadership", href: "#volunteering" },
-  { name: "Education", href: "#education" },
+  { name: "Coding profiles", href: "#education" },
   { name: "Contact", href: "#contact" },
 ];
 
+const primaryLinks = navLinks.slice(0, 4);
+const extraLinks = navLinks.slice(4, -1);
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [active, setActive] = useState("#home");
+  const header = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      let current = "#home";
+      const marker = Math.min(250, window.innerHeight * 0.35);
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= marker) current = `#${section.id}`;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 80) current = "#contact";
+      setActive(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    const key = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        setMoreOpen(false);
+      }
+    };
+    const outside = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) {
+        setMoreOpen(false); setIsOpen(false);
+      }
+    };
+    document.addEventListener("keydown", key);
+    document.addEventListener("pointerdown", outside);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      document.removeEventListener("keydown", key);
+      document.removeEventListener("pointerdown", outside);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  const closeMenus = () => { setIsOpen(false); setMoreOpen(false); };
+  const link = ({ name, href }: typeof navLinks[number]) => (
+    <a key={href} href={href} className={`portfolio-nav-link ${active === href ? "is-active" : ""}`} aria-current={active === href ? "location" : undefined} onClick={closeMenus}>{name}</a>
+  );
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-2">
-            <span className="text-2xl font-display font-bold">
-              Madhu<span className="text-primary">mitha</span>
-            </span>
-          </a>
-
-          <div className="hidden xl:flex items-center gap-5">
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="nav-link text-sm font-medium">
-                {link.name}
-              </a>
-            ))}
+    <header ref={header} className="site-header">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="site-nav">
+        <a href="#home" onClick={closeMenus} className="brand-mark" aria-label="Madhumitha home">
+          <span className="brand-monogram" aria-hidden="true">M<span>.</span></span>
+          <span className="brand-name">Madhu<span>mitha</span></span>
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {primaryLinks.map(link)}
+          <div className="more-nav">
+            <button type="button" className={`portfolio-nav-link ${extraLinks.some(item => item.href === active) ? "is-active" : ""}`} onClick={() => setMoreOpen(!moreOpen)} aria-expanded={moreOpen} aria-controls="more-navigation">
+              More <ChevronDown size={14} className={moreOpen ? "rotate-180" : ""} />
+            </button>
+            {moreOpen && <div className="more-panel" id="more-navigation">{extraLinks.map(link)}</div>}
           </div>
-
-          <div className="hidden xl:flex items-center gap-4">
-            <a
-              href="mailto:12282madhu@gmail.com"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="Email"
-            >
-              <Mail size={18} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/madhumitha-s-18f/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="LinkedIn"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://github.com/smadhu1230"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-colors"
-              aria-label="GitHub"
-            >
-              <Github size={18} />
-            </a>
-          </div>
-
-          <button
-            className="xl:hidden text-foreground"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+        </nav>
+        <div className="nav-actions">
+          <a href="https://github.com/smadhu1230" target="_blank" rel="noreferrer" aria-label="GitHub" className="nav-social"><Github size={19}/></a>
+          <a href="https://www.linkedin.com/in/madhumitha-s-18f/" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="nav-social"><Linkedin size={19}/></a>
+          <a href="#contact" className="nav-cta" onClick={closeMenus}>Let's talk <ArrowUpRight size={16}/></a>
         </div>
-
-        {isOpen && (
-          <div className="xl:hidden mt-4 pb-4 animate-fade-in max-h-[80vh] overflow-y-auto">
-            <div className="flex flex-col gap-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  className="text-muted-foreground hover:text-foreground transition-colors"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {link.name}
-                </a>
-              ))}
-              <div className="flex items-center gap-4 pt-4 border-t border-border">
-                <a href="mailto:12282madhu@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
-                  <Mail size={18} />
-                </a>
-                <a href="https://www.linkedin.com/in/madhumitha-s-18f/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                  <Linkedin size={18} />
-                </a>
-                <a href="https://github.com/smadhu1230" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                  <Github size={18} />
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
+        <button type="button" className="mobile-toggle" aria-label={isOpen ? "Close navigation" : "Open navigation"} aria-expanded={isOpen} aria-controls="mobile-navigation" onClick={() => setIsOpen(!isOpen)}>
+          {isOpen ? <X size={24}/> : <Menu size={24}/>}
+        </button>
       </div>
-    </nav>
+      {isOpen && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav">{navLinks.map(link)}</nav>}
+      <div className="reading-progress" aria-hidden="true"><span/></div>
+    </header>
   );
 };
 

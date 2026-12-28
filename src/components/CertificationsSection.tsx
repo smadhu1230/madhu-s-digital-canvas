@@ -1,3 +1,4 @@
+import ImagePreview from "@/components/ImagePreview";
 import { Award } from "lucide-react";
 import hdca from "@/assets/hdca.jpg";
 import java from "@/assets/java-developer.jpg";
@@ -79,14 +80,7 @@ const CertificationsSection = () => {
             >
               
               {/* Image */}
-              <div className="relative h-44 overflow-hidden">
-                <img
-                  src={cert.image}
-                  alt={cert.title}
-                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-300" />
-              </div>
+              <ImagePreview src={cert.image} alt={cert.title} className="h-44" imageClassName="w-full h-full object-contain" />
 
               {/* Content */}
               <div className="p-6">
