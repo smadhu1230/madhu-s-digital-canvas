@@ -1,4 +1,4 @@
-import { Briefcase, Calendar } from "lucide-react";
+import { Briefcase } from "lucide-react";
 
 const experiences = [
   {
@@ -58,64 +58,25 @@ const experiences = [
   },
 ];
 
-const ExperienceSection = () => {
+export default function ExperienceSection() {
   return (
-    <section id="experience" className="py-24">
-      <div className="container mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="text-secondary font-medium mb-2 tracking-wider uppercase text-sm">
-            My Journey
-          </p>
-          <h2 className="section-title">
-            Internships & <span className="text-primary">Experience</span>
-          </h2>
-          <p className="section-subtitle mx-auto mt-4">
-            Practical experience across web development, UI/UX design, IoT, and IT operations.
-          </p>
+    <section id="experience" className="py-24 experience-section">
+      <div className="container experience-layout">
+        <div className="experience-heading">
+          <p className="section-kicker">My journey</p>
+          <h2 className="section-title">Internships &amp; <span className="text-primary">experience.</span></h2>
+          <p className="section-subtitle">Practical experience across web development, UI/UX design, IoT and IT operations.</p>
+          <div className="experience-count reveal-item"><strong>{experiences.length}</strong><span>Internships &amp;<br/> training experiences</span></div>
         </div>
-
-        <div className="max-w-4xl mx-auto">
-          <div className="relative">
-            {/* Timeline line */}
-            <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-border transform md:-translate-x-1/2" />
-
-            {experiences.map((exp, index) => (
-              <div
-                key={exp.id}
-                className={`relative mb-10 ${
-                  index % 2 === 0 ? "md:pr-1/2 md:text-right" : "md:pl-1/2 md:ml-auto"
-                }`}
-              >
-                {/* Timeline dot */}
-                <div className="absolute left-4 md:left-1/2 top-2 w-4 h-4 rounded-full bg-primary border-4 border-background transform -translate-x-1/2 z-10" />
-
-                <div
-                  className={`ml-12 md:ml-0 ${
-                    index % 2 === 0 ? "md:mr-12" : "md:ml-12"
-                  }`}
-                >
-                  <div className="bg-card border border-border rounded-xl p-6 card-glow">
-                    <div className={`flex items-center gap-3 mb-3 ${index % 2 === 0 ? "md:justify-end" : ""}`}>
-                      <div className={`p-2 bg-primary/10 rounded-lg ${index % 2 === 0 ? "md:order-2" : ""}`}>
-                        <Briefcase size={20} className="text-primary" />
-                      </div>
-                      <div className={index % 2 === 0 ? "md:text-right" : ""}>
-                        <h3 className="text-lg font-semibold">{exp.role}</h3>
-                        <p className="text-primary text-sm">{exp.company}</p>
-                      </div>
-                    </div>
-                    <p className={`text-muted-foreground text-sm ${index % 2 === 0 ? "md:text-right" : ""}`}>
-                      {exp.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="experience-timeline">
+          {experiences.map(exp => (
+            <article className="experience-entry card-glow" key={exp.id}>
+              <span className="timeline-marker" aria-hidden="true"><Briefcase size={19}/></span>
+              <div><p className="experience-company">{exp.company}</p><h3>{exp.role}</h3><p>{exp.description}</p></div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default ExperienceSection;
+}

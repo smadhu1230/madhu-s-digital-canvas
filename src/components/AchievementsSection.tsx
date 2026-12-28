@@ -1,3 +1,4 @@
+import ImagePreview from "@/components/ImagePreview";
 
 import { Trophy } from "lucide-react";
 import projectexpo from "@/assets/projectexpo.jpg";
@@ -121,15 +122,7 @@ const AchievementsSection = () => {
             >
 
               {/* Award Image */}
-<div className="relative h-64 overflow-hidden bg-background">
-  <img
-    src={item.image}
-    alt={item.title}
-    loading="lazy"
-    decoding="async"
-    className="w-full h-full object-contain"
-  />
-</div>
+<ImagePreview src={item.image} alt={item.title} className="h-64" imageClassName="w-full h-full object-contain" />
 
               {/* Award Content */}
               <div className="p-6 flex-1">

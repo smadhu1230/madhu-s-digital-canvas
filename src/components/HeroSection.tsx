@@ -1,177 +1,68 @@
-
-import {
-  ArrowRight,
-  Download,
-  Github,
-  Linkedin,
-  Code2,
-  Terminal,
-} from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowDown, ArrowRight, ArrowUpRight, Download, Github, Linkedin, Code2, Terminal, MapPin } from "lucide-react";
 import profilePhoto from "@/assets/madhupic.jpeg";
 import resume from "@/assets/RESUME Madhumitha S.pdf";
 
 const socialLinks = [
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/madhumitha-s-18f/",
-    icon: Linkedin,
-  },
-  {
-    name: "GitHub",
-    href: "https://github.com/smadhu1230",
-    icon: Github,
-  },
-  {
-    name: "HackerRank",
-    href: "https://www.hackerrank.com/profile/12282madhu",
-    icon: Terminal,
-  },
-  {
-    name: "LeetCode",
-    href: "https://leetcode.com/u/o9F2OPfHYH/",
-    icon: Code2,
-  },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/madhumitha-s-18f/", icon: Linkedin },
+  { name: "GitHub", href: "https://github.com/smadhu1230", icon: Github },
+  { name: "HackerRank", href: "https://www.hackerrank.com/profile/12282madhu", icon: Terminal },
+  { name: "LeetCode", href: "https://leetcode.com/u/o9F2OPfHYH/", icon: Code2 },
 ];
 
-const HeroSection = () => {
+export default function HeroSection() {
   return (
-    <section
-      id="home"
-      className="min-h-screen flex items-center relative overflow-hidden pt-28 pb-16"
-    >
-      {/* Background decorative elements */}
-      <div className="absolute top-1/4 right-1/4 w-64 h-64 rounded-full border border-secondary/20 pointer-events-none" />
-
-      <div className="absolute bottom-1/4 left-1/4 w-32 h-32 rounded-full border border-primary/10 pointer-events-none" />
-
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-
-          {/* Left Content */}
-          <div className="order-2 lg:order-1 text-center lg:text-left">
-
-            <div className="motion-safe:animate-fade-up">
-
-              <p className="text-secondary font-medium mb-4 tracking-widest uppercase text-sm">
-                Welcome to my portfolio
-              </p>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-display font-bold mb-5 leading-tight">
-                Hello, I'm
-                <br />
-                <span className="text-primary">
-                  MADHUMITHA S
-                </span>
-              </h1>
-
-              <p className="text-xl md:text-2xl font-medium text-foreground/90 mb-3">
-                Software Developer
-              </p>
-
-              <p className="text-secondary text-sm md:text-base font-medium mb-6">
-                AI Enthusiast · IEEE Student Leader
-              </p>
-
-              <p className="text-muted-foreground max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed text-base md:text-lg">
-                ECE undergraduate passionate about software engineering,
-                AI-driven applications, and building impactful digital
-                solutions. Experienced in web development, Graphic designing,
-                and technical leadership.
-              </p>
-
+    <section id="home" className="portfolio-hero">
+      <div className="hero-grid-decoration" aria-hidden="true"/>
+      <div className="hero-glow hero-glow-coral" aria-hidden="true"/>
+      <div className="hero-glow hero-glow-cyan" aria-hidden="true"/>
+      <div className="container hero-container">
+        <div className="hero-layout">
+          <div className="hero-content">
+            <div className="hero-eyebrow hero-enter" style={{ animationDelay: "50ms" }}>
+              <span className="status-dot" /> <span>Software developer · ECE undergraduate</span>
             </div>
-
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start motion-safe:animate-fade-up">
-
-              <Button size="lg" className="group glow-primary" asChild>
-                <a href="#projects">
-                  View Projects
-                  <ArrowRight
-                    className="ml-2 group-hover:translate-x-1 transition-transform"
-                    size={18}
-                  />
-                </a>
-              </Button>
-
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-muted-foreground/30 hover:border-primary"
-                asChild
-              >
-                <a href={resume} download="Madhumitha_Resume.pdf">
-                  <Download className="mr-2" size={18} />
-                  Download CV
-                </a>
-              </Button>
-
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-muted-foreground/30 hover:border-secondary"
-                asChild
-              >
-                <a href="#contact">
-                  Contact Me
-                </a>
-              </Button>
-
+            <h1 className="hero-name">
+              <span className="hero-line"><span>Hi, I'm</span></span>
+              <span className="hero-line hero-name-main"><span>Madhumitha</span></span>
+              <span className="hero-line hero-name-accent"><span>Saravanan<span className="hero-period">.</span></span></span>
+            </h1>
+            <p className="hero-role hero-enter" style={{ animationDelay: "260ms" }}>AI enthusiast <span/> IEEE student leader <span/> Creative developer</p>
+            <p className="hero-description hero-enter" style={{ animationDelay: "340ms" }}>
+              ECE undergraduate passionate about software engineering, AI-driven applications and building impactful digital solutions. Experienced in web development, graphic design and technical leadership.
+            </p>
+            <div className="hero-actions hero-enter" style={{ animationDelay: "420ms" }}>
+              <a className="hero-button hero-button-primary magnetic-action" href="#projects">Explore my work <ArrowRight size={19}/></a>
+              <a className="hero-button hero-button-secondary magnetic-action" href={resume} download="Madhumitha_Resume.pdf"><Download size={18}/> Download CV</a>
+              <a className="hero-contact" href="#contact">Contact <ArrowUpRight size={14}/></a>
             </div>
-
-            {/* Social Media Links */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-8">
-
+            <div className="hero-socials hero-enter" style={{ animationDelay: "500ms" }}>
               {socialLinks.map(({ name, href, icon: Icon }) => (
-                <a
-                  key={name}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={name}
-                  title={name}
-                  className="w-11 h-11 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary hover:-translate-y-1 transition-all duration-300"
-                >
-                  <Icon size={20} />
-                </a>
+                <a href={href} key={name} target="_blank" rel="noopener noreferrer" title={name} aria-label={name}><Icon size={19}/></a>
               ))}
-
+              <span className="hero-social-line"/>
+              <span className="hero-location"><MapPin size={15}/> Chennai, India</span>
             </div>
-
           </div>
-
-          {/* Right - Profile Image */}
-          <div className="order-1 lg:order-2 flex justify-center motion-safe:animate-fade-in">
-
-            <div className="relative">
-
-              {/* Background Glow */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl scale-95" />
-
-              {/* Profile Photo */}
-              <div className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-muted shadow-2xl">
-                <img
-                  src={profilePhoto}
-                  alt="Madhumitha Saravanan"
-                  className="w-full h-full object-cover object-top"
-                  fetchPriority="high"
-                />
+          <div className="hero-visual">
+            <div className="portrait-orbit" aria-hidden="true"><i/><i/></div>
+            <div className="portrait-frame">
+              <div className="portrait-image">
+                <img src={profilePhoto} alt="Madhumitha Saravanan" width={1254} height={1254} fetchPriority="high" />
               </div>
-
-              {/* Decorative Rings */}
-              <div className="absolute -top-4 -right-4 w-20 h-20 rounded-full border border-secondary/40 motion-safe:animate-float pointer-events-none" />
-
-              <div className="absolute -bottom-3 -left-3 w-14 h-14 rounded-full border border-primary/40 pointer-events-none" />
-
+              <div className="portrait-caption">
+                <div><strong>Madhumitha S.</strong><span>Developer &amp; designer</span></div>
+                <span className="portrait-code" aria-hidden="true"><Code2 size={22}/></span>
+              </div>
             </div>
-
+            <div className="portrait-tag"><span className="status-dot"/> Engineering · Design · Leadership</div>
           </div>
-
+        </div>
+        <div className="hero-bottom">
+          <a href="#projects" className="scroll-link"><span><ArrowDown size={17}/></span>Scroll to explore</a>
+          <span className="hero-bottom-line"/>
+          <span className="hero-location">Portfolio</span>
         </div>
       </div>
     </section>
   );
-};
-
-export default HeroSection;
+}
